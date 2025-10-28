@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galeria de Super-Heróis</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0c0c0c;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      text-align: center;
+      background-color: #202020;
+      padding: 20px 0;
+      font-size: 1.8em;
+      font-weight: bold;
+      color: #00bcd4;
+      letter-spacing: 2px;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .hero-card {
+      background-color: #1e1e1e;
+      border-radius: 10px;
+      width: 180px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s;
+    }
+
+    .hero-card:hover {
+      transform: scale(1.05);
+    }
+
+    .hero-card img {
+      width: 100%;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .hero-name {
+      padding: 10px;
+      font-size: 1.1em;
+      color: #00e5ff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 10px;
+      background-color: #202020;
+      color: #aaa;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <header>Galeria de Super-Heróis</header>
+
+  <div class="container" id="hero-container">
+    <!-- Os heróis serão carregados aqui via JavaScript -->
+  </div>
+
+  <footer>Desenvolvido com usando a SuperHero API</footer>
+
+  <script>
+    const API_URL = 'https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/all.json';
+    const container = document.getElementById('hero-container');
+
+    // Função para buscar os heróis
+    async function carregarHerois() {
+      try {
+        const resposta = await fetch(API_URL);
+        const herois = await resposta.json();
+
+        herois.forEach(heroi => {
+          const card = document.createElement('div');
+          card.classList.add('hero-card');
+
+          const imagem = document.createElement('img');
+          imagem.src = heroi.images.lg;
+          imagem.alt = heroi.name;
+
+          const nome = document.createElement('div');
+          nome.classList.add('hero-name');
+          nome.textContent = heroi.name;
+
+          card.appendChild(imagem);
+          card.appendChild(nome);
+          container.appendChild(card);
+        });
+      } catch (erro) {
+        console.error('Erro ao carregar os heróis:', erro);
+        container.innerHTML = '<p>Não foi possível carregar os heróis </p>';
+      }
+    }
+
+    carregarHerois();
+  </script>
+</body>
+</html>
